@@ -1,0 +1,34 @@
+<!-- src/app/login/login.component.html -->
+
+<div class="login-container">
+  <h3>Login</h3>
+
+  <!-- The (ngSubmit) event on the form calls the login() method -->
+  <form (ngSubmit)="login()">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <!-- [(ngModel)] provides two-way data binding -->
+      <input
+        id="username"
+        [(ngModel)]="username"
+        name="username"
+        placeholder="Enter username"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        [(ngModel)]="password"
+        name="password"
+        type="password"
+        placeholder="Enter password"
+        required
+      />
+    </div>
+
+    <button type="submit">Login</button>
+  </form>
+</div>

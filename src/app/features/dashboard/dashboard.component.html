@@ -1,0 +1,24 @@
+<!-- src/app/pages/dashboard/dashboard.component.html -->
+
+<div class="dashboard-container">
+  <!-- This content will only be displayed if currentUser is not null -->
+  <ng-container *ngIf="currentUser; else loading">
+    <header class="dashboard-header">
+      <h2>Dashboard</h2>
+      <div class="user-info">
+        <span>Welcome, <strong>{{ currentUser.username }}</strong>!</span>
+        <button (click)="logout()" class="logout-button">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-content">
+      <p>This is your protected dashboard area. Here you can manage your account and view your data.</p>
+      <!-- Add more dashboard widgets or content here -->
+    </main>
+  </ng-container>
+
+  <!-- A loading message in case data is fetched asynchronously in the future -->
+  <ng-template #loading>
+    <p>Loading user data...</p>
+  </ng-template>
+</div>

@@ -1,0 +1,57 @@
+<div class="register-container">
+  <h3>Register</h3>
+
+  <!-- Use a template reference variable #registerForm to check form validity -->
+  <form #registerForm="ngForm" (ngSubmit)="register()">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input
+        id="username"
+        [(ngModel)]="username"
+        name="username"
+        placeholder="Choose a username"
+        required
+        [disabled]="isLoading"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        [(ngModel)]="password"
+        name="password"
+        type="password"
+        placeholder="Create a password"
+        required
+        minlength="6"
+        [disabled]="isLoading"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <input
+        id="confirmPassword"
+        [(ngModel)]="confirmPassword"
+        name="confirmPassword"
+        type="password"
+        placeholder="Confirm your password"
+        required
+        [disabled]="isLoading"
+      />
+    </div>
+
+    <!-- Display an error message if one exists -->
+    <div *ngIf="errorMessage && !isLoading" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Disable button while form is invalid OR while loading -->
+    <button type="submit" [disabled]="registerForm.invalid || isLoading">
+      <!-- Show different text based on the isLoading state -->
+      <span *ngIf="!isLoading">Create Account</span>
+      <span *ngIf="isLoading">Creating account...</span>
+    </button>
+  </form>
+</div>
